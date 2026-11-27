@@ -1,185 +1,639 @@
-# AI-Powered Student Performance Prediction and Early Warning System
+# 🎓 EduPredict AI
 
-**Machine Learning (Practical) AI-3202 · Lab 14: Complex Computing Activity (CCA)**  
-*Dawood University of Engineering & Technology (DUET), Karachi*  
-*Department of Artificial Intelligence — Batch 2024*  
-*Instructor: Engr. Hamza Farooqui*
+## AI-Powered Student Performance Prediction & Early Warning System
 
----
-
-## 👥 Group Members
-
-| Name | Roll Number |
-|------|-------------|
-| Noman Ali | 24F-AI-202 |
-| Muhammad Ibrahim | 24F-AI-201 |
-| Ali Muhammad | 24F-AI-203 |
-| Muhammad Gulab | 24F-AI-204 |
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Scikit Learn](https://img.shields.io/badge/Scikit_Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine_Learning-Academic_Project-2563EB?style=for-the-badge)
 
 ---
 
 ## 📌 Project Overview
 
-Academic failure and dropouts in tertiary education are often diagnosed too late in the semester to mount effective interventions. The **AI-Powered Student Performance Prediction and Early Warning System** is an end-to-end, production-ready Machine Learning web application designed to proactively predict student academic risk, discover latent behavioral learning personas, and automatically trigger targeted remedial interventions.
+EduPredict AI is an intelligent machine learning web application designed to predict student academic performance, identify students who may be at academic risk, and provide early warning recommendations.
 
-The project rigorously adheres to the requirements of **Lab 14 (Complex Computing Activity)** by synthesizing four foundational machine learning laboratories:
-- **Lab 01**: Data Preprocessing, Cleaning, Encoding, and Feature Scaling (StandardScaler).
-- **Lab 03**: Logistic Regression (Probabilistic Binary Classification via Sigmoid Activation).
-- **Lab 05**: Random Forest Classifier (Ensemble Bagging with Feature Importance Extraction).
-- **Lab 10**: K-Means Clustering (Unsupervised Academic Pattern Segmentation & Elbow Method).
-- **Strict Data Leakage Avoidance**: The final examination grade (`G3`) is isolated exclusively as the prediction target and strictly eliminated from the feature input matrix ($X$).
+The system analyzes academic grades, attendance, study habits, previous failures, and other relevant factors to estimate the probability of academic failure.
+
+It combines supervised and unsupervised machine learning techniques with an interactive web interface to help educators identify struggling students and provide timely academic support.
+
+This project was developed as part of the Complex Computing Activity (CCA) for the Machine Learning course at Dawood University of Engineering & Technology, Karachi.
 
 ---
 
-## 🌟 Key Application Features
+## 🏛️ Academic Information
 
-1. **Executive Dashboard (`/dashboard`)**:
-   - Live KPI counters: Total Students, Flagged At-Risk, On-Track, Pending Interventions, Cohort Average Exam Scores ($G_1, G_2$), and Absences.
-   - Interactive Chart.js visualizations:
-     - Supervised Risk Status Distribution (Doughnut Chart)
-     - Grade Progression Trajectory ($G_1$ vs. $G_2$ Bar Chart)
-     - Unsupervised K-Means Behavioral Personas (Polar Area Chart)
-     - Attendance vs. Predicted Risk Correlation (Dual-Axis Chart)
-   - Recent High-Priority Early Warning alerts with one-click intervention review.
+| Information | Details |
+|---|---|
+| University | Dawood University of Engineering & Technology, Karachi |
+| Department | Artificial Intelligence |
+| Program | BS Artificial Intelligence |
+| Batch | 2024-F |
+| Course | Machine Learning |
+| Course Code | AI-3202 |
+| Lab | Lab 14 — Complex Computing Activity |
+| Instructor | Engr. Hamza Farooqui |
 
-2. **Student Directory & Record Management (`/students`)**:
-   - Full CRUD support: Add, View, Edit, and Delete student records.
-   - Real-time search across student names and student IDs.
-   - Multi-criteria filtering by Risk Status (*All*, *At Risk*, *On Track*) and dynamic sorting.
-   - One-click batch re-evaluation of the entire student database using trained models.
-   - CSV export functionality (`/students/export-csv`).
+---
 
-3. **Live AI Risk Prediction Engine (`/prediction`)**:
-   - Interactive parameter input for academic grades ($G_1, G_2$), study hours, absences, past failures, and socio-demographic indicators.
-   - Model selection: **Random Forest (Recommended)**, **Logistic Regression**, or **Consensus Ensemble (50/50 Average)**.
-   - Instant visual risk output: Animated progress meter, severity level (*High*, *Moderate*, *Low*), and dual-model comparative probabilities.
-   - **K-Means Persona Assignment**: Assigns the student to one of three behavioral clusters (*High Achiever*, *Moderate Watchlist*, *Academic Risk*).
-   - **Personalized Recommendations**: Automatically generates tailored guidance based on detected deficits (e.g., attendance monitoring, structured study schedule, remedial tutoring).
-   - Direct option to save the prediction to the SQLite database.
+## 👥 Development Team
 
-4. **Early Warning & Intervention Center (`/early-warning`)**:
-   - High and moderate risk student queues with automated risk severity badges.
-   - Dedicated intervention tracking: Faculty advisors can update intervention status (*Pending*, *In Progress*, *Resolved*), assign counselors, and record progress notes.
+| S.No. | Student Name | Roll Number |
+|:---:|---|---|
+| 01 | Muhammad Ibrahim | 24F-AI-201 |
+| 02 | Noman Ali | 24F-AI-202 |
+| 03 | Ali Muhammad | 24F-AI-203 |
+| 04 | Muhammad Gulab | 24F-AI-204 |
 
-5. **Model Evaluation & Analytics (`/reports`)**:
-   - Side-by-side benchmark table comparing **Logistic Regression** and **Random Forest** across Accuracy, Precision, Recall, F1-Score, and ROC-AUC.
-   - Interactive $2 \times 2$ Confusion Matrices displaying True Positives (TP), True Negatives (TN), False Positives (FP), and False Negatives (FN).
-   - Random Forest Feature Importance chart identifying the primary predictors of academic risk.
-   - K-Means Elbow Method curve ($k=1$ to $8$) demonstrating why $k=3$ is the optimal number of clusters.
-   - Cluster centroid table detailing average grades, study hours, absences, and failure rates per cluster.
+---
 
-6. **Educational & Syllabus Guide (`/about`)**:
-   - Complete architectural breakdown, Lab mapping documentation, technology stack inventory, and ethical AI in education principles.
+## 🎯 Problem Statement
+
+Traditional academic monitoring systems often identify struggling students after their final examination results have been announced.
+
+At that stage, it may be too late to provide effective academic support.
+
+EduPredict AI addresses this problem by using machine learning to estimate academic risk before final examination results are available.
+
+The system helps educators understand student performance patterns and identify students who may require additional guidance, tutoring, or attendance monitoring.
+
+---
+
+## 🚀 Project Objectives
+
+- Predict the probability of student academic failure.
+- Identify students who may require early academic intervention.
+- Compare multiple machine learning algorithms.
+- Group students according to academic behavior.
+- Provide personalized academic recommendations.
+- Maintain student records through a centralized database.
+- Visualize academic performance using interactive charts.
+- Generate downloadable academic reports.
+- Demonstrate the practical application of machine learning concepts.
+
+---
+
+## ✨ Key Features
+
+### 1. Interactive Dashboard
+
+- Total registered students.
+- Number of at-risk students.
+- Number of students on track.
+- Pending academic interventions.
+- Average academic grades.
+- Attendance statistics.
+- Student risk distribution charts.
+- Academic performance visualization.
+- Student behavioral cluster distribution.
+
+### 2. Student Management System
+
+- Add new student records.
+- View registered students.
+- Update student information.
+- Delete student records.
+- Search students by name or ID.
+- Filter students according to academic risk.
+- Sort student records.
+- Export student data into CSV files.
+- Perform batch predictions.
+
+### 3. AI-Powered Prediction
+
+The prediction module analyzes student information using trained machine learning models.
+
+Available prediction methods:
+
+- Logistic Regression
+- Random Forest
+- Consensus Ensemble (Average Probability)
+
+The system provides:
+
+- Academic risk probability.
+- Predicted risk status.
+- Risk severity level.
+- Comparison of model probabilities.
+- Behavioral cluster assignment.
+- Personalized recommendations.
+
+### 4. Early Warning System
+
+The early warning module identifies students who may require academic assistance.
+
+It supports:
+
+- Academic risk alerts.
+- High-priority student identification.
+- Personalized intervention recommendations.
+- Counselor assignment.
+- Intervention progress tracking.
+- Pending, In Progress, and Completed intervention statuses.
+
+### 5. Reports and Analytics
+
+- Student performance summaries.
+- Risk distribution charts.
+- Academic grade comparison.
+- Behavioral group visualization.
+- Class average statistics.
+- Downloadable student reports.
+- Export of at-risk student records.
+- Prediction history export.
+
+---
+
+## 🧠 Machine Learning Algorithms
+
+### Logistic Regression — Lab 03
+
+Logistic Regression is a supervised machine learning algorithm used for binary classification.
+
+It estimates the probability that a student belongs to the at-risk category.
+
+**Purpose:** Academic risk classification and probability estimation.
+
+### Random Forest — Lab 05
+
+Random Forest is an ensemble learning algorithm that combines multiple decision trees to produce classification results.
+
+**Purpose:** Predict student academic risk and analyze the importance of academic features.
+
+### K-Means Clustering — Lab 10
+
+K-Means is an unsupervised machine learning algorithm that groups students according to similarities in their academic behavior.
+
+The system identifies three behavioral groups:
+
+| Student Group | Description |
+|---|---|
+| High Achiever & Dedicated | Students with stronger academic performance |
+| Moderate Performer / Watchlist | Students who may benefit from additional monitoring |
+| Academic Risk / High Needs | Students who may require more academic assistance |
+
+### Consensus Ensemble
+
+The ensemble prediction method combines the probabilities generated by Logistic Regression and Random Forest.
+
+```text
+Ensemble Probability =
+(Random Forest Probability + Logistic Regression Probability) / 2
+```
+
+This provides a combined academic risk estimate.
+
+---
+
+## 🔬 Machine Learning Laboratory Integration
+
+| Lab | Concept | Project Implementation |
+|---|---|---|
+| Lab 01 | Data Preprocessing | Data cleaning, categorical encoding and feature scaling |
+| Lab 03 | Logistic Regression | Binary academic risk classification |
+| Lab 05 | Random Forest | Ensemble classification and feature importance |
+| Lab 10 | K-Means Clustering | Student behavioral segmentation |
+| Lab 14 | Complex Computing Activity | Integration into a complete ML web application |
+
+---
+
+## 📊 Dataset Information
+
+The project uses the Student Performance Dataset available through the UCI Machine Learning Repository.
+
+| Attribute | Details |
+|---|---|
+| Dataset | Student Performance Dataset — Mathematics |
+| Source | UCI Machine Learning Repository |
+| Total Records | 395 |
+| Training Records | 316 |
+| Testing Records | 79 |
+| Training Split | 80% |
+| Testing Split | 20% |
+| Selected Classification Features | 17 |
+| Clustering Features | 5 |
+| Target Variable | Academic Risk derived from G3 |
+
+### Dataset Source
+
+[UCI Student Performance Dataset](https://archive.ics.uci.edu/dataset/320/student+performance)
+
+### Important Input Features
+
+- Age
+- Gender
+- Study time
+- Previous academic failures
+- School absences
+- First-period grade (G1)
+- Second-period grade (G2)
+- Educational support
+- Family support
+- Internet availability
+- Parental education
+- Free time
+- Social activities
+- Health status
+
+### Target Classification
+
+```text
+G3 < 10  → At Risk
+G3 >= 10 → Not At Risk
+```
+
+The final examination grade (G3) is excluded from the classification input features because it is used to define the prediction target.
+
+The dataset represents Portuguese secondary-school students and is not a dataset collected from DUET students.
+
+---
+
+## 📈 Machine Learning Model Performance
+
+The following evaluation results are recorded in the project's saved model metadata, using a held-out test set of 79 student records.
+
+| Evaluation Metric | Logistic Regression | Random Forest |
+|---|:---:|:---:|
+| Accuracy | 92.41% | 91.14% |
+| Precision | 88.46% | 85.19% |
+| Recall | 88.46% | 88.46% |
+| F1-Score | 88.46% | 86.79% |
+| ROC-AUC | 97.82% | 96.37% |
+
+### Confusion Matrix — Logistic Regression
+
+| Actual / Predicted | Not At Risk | At Risk |
+|---|:---:|:---:|
+| Not At Risk | 50 | 3 |
+| At Risk | 3 | 23 |
+
+### Confusion Matrix — Random Forest
+
+| Actual / Predicted | Not At Risk | At Risk |
+|---|:---:|:---:|
+| Not At Risk | 49 | 4 |
+| At Risk | 3 | 23 |
+
+### K-Means Clustering Results
+
+| Cluster | Students | Percentage |
+|---|:---:|:---:|
+| Moderate Performer / Watchlist | 199 | 50.4% |
+| High Achiever & Dedicated | 154 | 39.0% |
+| Academic Risk / High Needs | 42 | 10.6% |
+| Total | 395 | 100% |
+
+These results describe performance on the selected dataset and do not guarantee equivalent accuracy on new university student populations.
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Student Performance Dataset] --> B[Data Preprocessing]
+    B --> C[Feature Encoding and Scaling]
+    C --> D[Logistic Regression]
+    C --> E[Random Forest]
+    C --> F[K-Means Clustering]
+
+    D --> G[Academic Risk Prediction]
+    E --> G
+    F --> H[Student Behavioral Groups]
+
+    G --> I[Flask Application]
+    H --> I
+
+    I <--> J[(SQLite Database)]
+    I --> K[Interactive Dashboard]
+    I --> L[Student Management]
+    I --> M[Early Warning System]
+    I --> N[Reports and Analytics]
+```
+
+---
+
+## ⚙️ System Workflow
+
+1. Load the student performance dataset.
+2. Preprocess student information.
+3. Encode categorical variables.
+4. Scale numerical features.
+5. Train classification and clustering models.
+6. Evaluate machine learning performance.
+7. Save trained models using Joblib.
+8. Collect student information through the web application.
+9. Predict academic risk probability.
+10. Assign the student to a behavioral cluster.
+11. Generate academic recommendations.
+12. Store results in the SQLite database.
+13. Display results through the dashboard and reports.
 
 ---
 
 ## 🛠️ Technology Stack
 
-- **Backend Web Framework**: Python 3.13, Flask 3.1
-- **Machine Learning**: Scikit-Learn 1.9, NumPy 2.3, Pandas 3.1, SciPy 1.16, Joblib
-- **Database**: SQLite 3 (Thread-safe, relational schema)
-- **Frontend UI**: HTML5, CSS3, Bootstrap 5.3, FontAwesome 6
-- **Data Visualizations**: Chart.js 4.4
-- **Dataset**: UCI Machine Learning Repository — *Student Performance Dataset* (Cortez & Silva, 2008)
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Frontend | HTML5, CSS3, JavaScript |
+| UI Framework | Bootstrap 5 |
+| Backend | Flask |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Model Serialization | Joblib |
+| Database | SQLite |
+| Data Visualization | Chart.js |
+| Icons | Font Awesome |
+| Version Control | Git and GitHub |
 
 ---
 
-## 📂 Project Structure
+## 📂 Project Folder Structure
 
-```
-AI POWERED STUDENT PERFORMANCE PREDICTION AND EARLY WARNING SYSTEM/
+```text
+cca-group-project/
 │
-├── app.py                      # Core Flask web application and REST API endpoints
-├── train_model.py              # ML training, evaluation, and serialization pipeline
-├── database.py                 # SQLite database models, seeding, and inference helpers
-├── requirements.txt            # Python dependencies
-├── README.md                   # Installation, setup, and usage documentation
-├── PROJECT_REPORT.md           # Formal 5-page Lab 14 CCA academic project report
+├── Dataset/
+│   └── student_data.csv
 │
-├── dataset/
-│   └── student_data.csv        # Authentic UCI Student Performance dataset (Math)
+├── Models/
+│   ├── cluster_scaler.pkl
+│   ├── kmeans.pkl
+│   ├── logistic_regression.pkl
+│   ├── model_metadata.json
+│   ├── random_forest.pkl
+│   └── scaler.pkl
 │
-├── models/
-│   ├── random_forest.pkl       # Serialized Random Forest classifier (Lab 05)
-│   ├── logistic_regression.pkl # Serialized Logistic Regression classifier (Lab 03)
-│   ├── kmeans.pkl              # Serialized K-Means clustering model (Lab 10)
-│   ├── scaler.pkl              # Feature scaling transformer (StandardScaler - Lab 01)
-│   ├── cluster_scaler.pkl      # Clustering feature scaling transformer
-│   └── model_metadata.json     # Saved metrics, confusion matrices, and cluster profiles
-│
-├── templates/
-│   ├── base.html               # Master layout with responsive navbar and footer
-│   ├── index.html              # Landing page and overview
-│   ├── dashboard.html          # Performance KPI charts and analytics dashboard
-│   ├── students.html           # Student management table with search and filters
-│   ├── student_form.html       # Student addition/editing form
-│   ├── prediction.html         # Real-time AI prediction and recommendations form
-│   ├── early_warning.html      # Risk alerts and counselor intervention management
-│   ├── reports.html            # Model evaluation, confusion matrices, and Elbow curve
-│   └── about.html              # Lab mappings, course details, and ethical considerations
-│
-├── static/
+├── Static/
 │   ├── css/
-│   │   └── style.css           # Custom styles, badges, and modern typography
+│   │   └── style.css
+│   │
 │   └── js/
-│       ├── main.js             # UI interactions, alerts, and batch predictions
-│       └── charts.js           # Dynamic Chart.js dashboard and report charts
+│       ├── charts.js
+│       ├── main.js
+│       └── reports_charts.js
 │
-└── student_performance.db      # SQLite relational database pre-seeded with students
+├── Templates/
+│   ├── about.html
+│   ├── base.html
+│   ├── dashboard.html
+│   ├── early_warning.html
+│   ├── index.html
+│   ├── prediction.html
+│   ├── reports.html
+│   ├── student_form.html
+│   └── students.html
+│
+├── app.py
+├── database.py
+├── train_model.py
+├── requirements.txt
+├── student_performance.db
+├── Project Report.pdf
+├── Project Demo Video.mp4
+└── README.md
 ```
 
 ---
 
-## 🚀 Installation & Running Guide
+## 💻 Installation and Setup
 
-### 1. Prerequisites
-Ensure **Python 3.10+** (or Python 3.13) is installed on your operating system.
+### Step 1 — Clone the Repository
 
-### 2. Install Required Dependencies
-Open PowerShell or Terminal in the project root directory and install dependencies:
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/alimuhammadbrohi2006/cca-group-project.git
 ```
 
-### 3. (Optional) Re-Train the Machine Learning Models
-To re-run the full training pipeline (Labs 01, 03, 05, and 10), execute:
+### Step 2 — Open the Project Directory
+
+```bash
+cd cca-group-project
+```
+
+Alternatively, download the repository as a ZIP file, extract it, and open the folder in Visual Studio Code.
+
+### Step 3 — Check Folder Compatibility
+
+The current repository contains capitalized folder names.
+
+For compatibility with Flask and the Python source code, particularly on Linux and macOS with case-sensitive file systems, rename these folders:
+
+| Current Name | Required Name |
+|---|---|
+| Dataset | dataset |
+| Models | models |
+| Static | static |
+| Templates | templates |
+
+This correction must be applied before running the project on a case-sensitive operating system.
+
+### Step 4 — Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 5 — Activate the Virtual Environment
+
+For Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+For Windows Command Prompt:
+
+```cmd
+.venv\Scripts\activate
+```
+
+For Linux and macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+### Step 6 — Install Required Libraries
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+The saved models were serialized using scikit-learn 1.9.1. Use a compatible Python environment and the matching scikit-learn version when loading these model files.
+
+### Step 7 — Optional Model Training
+
+Pre-trained machine learning models are already included in the repository.
+
+Before retraining, add the following missing variable in `train_model.py`, immediately after the `BASE_DIR` definition:
+
+```python
+DATASET_PATH = os.path.join(BASE_DIR, 'dataset', 'student_data.csv')
+```
+
+After correcting the folder names and dataset path, run:
+
 ```bash
 python train_model.py
 ```
-This script will:
-- Clean and normalize the dataset.
-- Train and evaluate Logistic Regression and Random Forest models.
-- Compute the K-Means Elbow Curve and cluster profiles.
-- Save trained artifacts into the `models/` directory.
 
-### 4. Run the Web Application
-Launch the Flask development server:
+This will train the models, calculate evaluation metrics, and generate model files and metadata.
+
+### Step 8 — Run the Flask Application
+
+For local demonstration:
+
 ```bash
-python app.py
+python -m flask --app app run --host 127.0.0.1 --port 5000
 ```
 
-### 5. Access the System
-Open your web browser and navigate to:
-```
+### Step 9 — Open the Application
+
+Open a web browser and visit:
+
+```text
 http://127.0.0.1:5000
 ```
 
----
-
-## 📊 Summary of Model Performance
-
-Evaluated on an independent $20\%$ stratified test split ($N = 79$ students):
-
-| Metric | Logistic Regression (Lab 03) | Random Forest (Lab 05) | Selected Role |
-| :--- | :---: | :---: | :--- |
-| **Accuracy** | **92.41%** | **91.14%** | Both achieve $>90\%$ generalization |
-| **Precision** | **88.46%** | **85.19%** | Low false alarm rate |
-| **Recall** | **88.46%** | **88.46%** | Captures $88.5\%$ of at-risk students |
-| **F1-Score** | **88.46%** | **86.79%** | Harmonized balance |
-| **ROC-AUC** | **97.82%** | **96.37%** | Near-perfect class separability |
+Internet access is required to load the frontend libraries hosted on external CDNs.
 
 ---
 
-## ⚖️ Academic Integrity & Ethical Use
+## 🌐 Application Pages
 
-This project was developed strictly for academic and educational evaluation in accordance with the Dawood University of Engineering & Technology (DUET) syllabus guidelines. Predictions are advisory tools meant to guide supportive academic mentorship and tutoring, not punitive evaluation.
+| Page | Route | Description |
+|---|---|---|
+| Home | `/` | Project introduction and overview |
+| Dashboard | `/dashboard` | Academic analytics and visualizations |
+| Students | `/students` | Student record management |
+| Add Student | `/students/add` | Register new students |
+| AI Prediction | `/prediction` | Predict student academic risk |
+| Early Warning | `/early-warning` | Risk alerts and interventions |
+| Reports | `/reports` | Academic reports and statistics |
+| About | `/about` | Project information and lab integration |
+
+---
+
+## 🗄️ Database Architecture
+
+The application uses SQLite to manage student information, prediction history, and academic intervention records.
+
+### Students Table
+
+Stores:
+
+- Student identification
+- Academic grades
+- Attendance information
+- Demographic information
+- Predicted risk status
+- Behavioral cluster
+- Recommendations
+
+### Predictions Table
+
+Stores:
+
+- Student identification
+- Prediction history
+- Selected machine learning model
+- Risk probability
+- Prediction result
+- Recommendations
+- Prediction timestamp
+
+### Interventions Table
+
+Stores:
+
+- Student risk level
+- Intervention type
+- Recommended action plan
+- Counselor assignment
+- Intervention status
+- Progress notes
+
+---
+
+## 🎥 Project Demonstration
+
+Watch or download the project demonstration video to explore the system interface and application features.
+
+[View Project Demo Video](./Project%20Demo%20Video.mp4)
+
+---
+
+## 📄 Project Documentation
+
+The academic project report provides additional information about the problem statement, methodology, machine learning algorithms, system design, and project results.
+
+[Download Project Report (PDF)](./Project%20Report.pdf)
+
+---
+
+## 🔮 Future Enhancements
+
+- Secure user authentication.
+- Role-based access for administrators and teachers.
+- Integration with university management systems.
+- Automated email notifications.
+- Advanced machine learning algorithms.
+- Student performance forecasting.
+- Explainable Artificial Intelligence (XAI).
+- Cloud deployment.
+- Mobile application development.
+- Larger and institution-specific datasets.
+
+---
+
+## ⚖️ Ethical AI and Responsible Use
+
+This project is designed for academic and educational purposes.
+
+Machine learning predictions should be used as supportive recommendations rather than final decisions about students.
+
+Educators should consider individual circumstances, human judgment, fairness, and student privacy when interpreting predictions.
+
+Only fictional or properly authorized student data should be included in public repositories.
+
+The current application is an academic prototype. It does not include production-grade authentication and should be run locally for demonstration. Full deployment and browser testing should be completed before production use.
+
+---
+
+## 🙏 Acknowledgements
+
+We would like to express our appreciation to:
+
+- Dawood University of Engineering & Technology, Karachi.
+- Department of Artificial Intelligence.
+- Our Machine Learning course instructor.
+- UCI Machine Learning Repository.
+- The open-source Python and Scikit-learn communities.
+
+Their resources and guidance contributed to the development of this academic project.
+
+---
+
+## 🔗 GitHub Repository
+
+[AI-Powered Student Performance Prediction & Early Warning System](https://github.com/alimuhammadbrohi2006/cca-group-project)
+
+---
+
+<div align="center">
+
+### ⭐ Support This Project
+
+If you find this project useful, consider giving the repository a star.
+
+**Developed by BS Artificial Intelligence Students — Batch 2024-F**
+
+**Dawood University of Engineering & Technology, Karachi**
+
+*Transforming academic data into meaningful student support.*
+
+</div>
